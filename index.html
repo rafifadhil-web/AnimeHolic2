@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1A1A1A">
+    <title>AnimeHolic - Nonton & Ngobrol Anime</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkFuaW1lSG9saWMiLAogICJzaG9ydF9uYW1lIjogIkFuaW1lSG9saWMiLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzFBMUExQSIsCiAgInRoZW1lX2NvbG9yIjogIiMxQTFBMUEiLAogICJpY29ucyI6IFt7CiAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IGZpbGw9JyU4QjVDRjYnIHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJy8lM0UlM0N0ZXh0IHk9JzUwJyBmb250LXNpemU9JzUwJyBmaWxsPSd3aGl0ZScgdGV4dC1hbmNob3I9J21pZGRsZSclM0VBJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwKICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgfV0KfQ==">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --bg-primary: #1A1A1A;
+            --bg-secondary: #242424;
+            --bg-card: #2D2D2D;
+            --accent-purple: #8B5CF6;
+            --accent-orange: #FF6B35;
+            --accent-blue: #3B82F6;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0A0;
+            --border-color: #404040;
+        }
+        
+        [data-theme="light"] {
+            --bg-primary: #F5F5F5;
+            --bg-secondary: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #666666;
+            --border-color: #E0E0E0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background 0.3s ease;
+        }
+        
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-secondary) 50%, var(--bg-card) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Navigation */
+        .top-nav {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.75rem 0;
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item i {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .nav-item.active {
+            color: var(--accent-purple);
+        }
+        
+        /* Hero Section */
+        .hero-slider {
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-content {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            color: white;
+        }
+        
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Anime Card */
+        .anime-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+        
+        .anime-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+        
+        .anime-poster {
+            width: 100%;
+            aspect-ratio: 2/3;
+            object-fit: cover;
+            background: var(--bg-secondary);
+        }
+        
+        .anime-info {
+            padding: 1rem;
+        }
+        
+        .anime-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .anime-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Social Feed */
+        .feed-post {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            color: var(--accent-purple);
+        }
+        
+        /* Buttons */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-orange));
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+        }
+        
+        /* Video Player */
+        .video-player {
+            background: #000;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .player-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-purple);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+        }
+        
+        .back-to-top.show {
+            display: flex;
+        }
+        
+        /* Modal */
+        .modal-content {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        /* Search & Filter */
+        .search-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            width: 100%;
+        }
+        
+        .filter-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-chip.active {
+            background: var(--accent-purple);
+            border-color: var(--accent-purple);
+        }
+        
+        /* Utility */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+            min-height: calc(100vh - 140px);
+            padding-bottom: 80px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .genre-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .spinner {
+            border: 3px solid var(--bg-card);
+            border-top: 3px solid var(--accent-purple);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .badge-custom {
+            background: var(--accent-purple);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="logo">AnimeHolic</div>
+            <div class="d-flex gap-3">
+                <button class="btn btn-link text-light" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="btn btn-link text-light" onclick="showSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="btn btn-link text-light position-relative" onclick="showNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid px-3 py-3">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Hero Slider -->
+            <div class="hero-slider mb-4">
+                <div class="hero-content">
+                    <div class="badge-custom mb-2">Episode Baru</div>
+                    <h1 class="hero-title">Demon Slayer: Kimetsu no Yaiba</h1>
+                    <p class="mb-3">Season 4 - Episode 8 sudah tersedia!</p>
+                    <button class="btn-primary-custom" onclick="playAnime('demon-slayer')">
+                        <i class="fas fa-play"></i> Tonton Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- Continue Watching -->
+            <div class="mb-4">
+                <h2 class="section-title">Lanjutkan Menonton</h2>
+                <div class="row g-3" id="continueWatching"></div>
+            </div>
+
+            <!-- Social Feed -->
+            <div class="mb-4">
+                <h2 class="section-title">Feed Teman</h2>
+                <div id="socialFeed"></div>
+            </div>
+
+            <!-- Trending -->
+            <div class="mb-4">
+                <h2 class="section-title">Trending Hari Ini 🔥</h2>
+                <div class="row g-3" id="trendingAnime"></div>
+            </div>
+        </div>
+
+        <!-- Browse Page -->
+        <div id="browsePage" class="page">
+            <div class="mb-4">
+                <input type="text" class="search-box mb-3" placeholder="Cari anime..." id="searchInput" oninput="filterAnime()">
+                
+                <div class="mb-3">
+                    <h3 class="section-title">Genre</h3>
+                    <div id="genreFilters"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <h3 class="section-title">Sortir</h3>
+                    <select class="search-box" id="sortSelect" onchange="sortAnime()">
+                        <option value="popular">Terpopuler</option>
+                        <option value="rating">Rating Tertinggi</option>
+                        <option value="newest">Terbaru</option>
+                        <option value="title">Judul A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3" id="animeGrid"></div>
+        </div>
+
+        <!-- Social Page -->
+        <div id="socialPage" class="page">
+            <div class="mb-4">
+                <button class="btn-primary-custom w-100 mb-3" onclick="createPost()">
+                    <i class="fas fa-plus"></i> Buat Postingan
+                </button>
+            </div>
+
+            <div id="allPosts"></div>
+        </div>
+
+        <!-- Groups Page -->
+        <div id="groupsPage" class="page">
+            <div class="mb-4">
+                <button class="btn-primary-custom w-100 mb-3" onclick="createWatchParty()">
+                    <i class="fas fa-users"></i> Buat Grup Nonton
+                </button>
+            </div>
+
+            <h2 class="section-title">Grup Nonton Aktif</h2>
+            <div id="watchParties"></div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <div class="text-center mb-4">
+                <div class="user-avatar mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                    <span id="profileInitial">U</span>
+                </div>
+                <h2 id="profileName">User</h2>
+                <p class="text-secondary" id="profileBio">Pecinta anime sejati ✨</p>
+                <button class="btn-primary-custom mt-2" onclick="editProfile()">
+                    <i class="fas fa-edit"></i> Edit Profil
+                </button>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-4 text-center">
+                    <h3 id="animeWatched">0</h3>
+                    <p class="text-secondary">Ditonton</p>
+                </div>
+                <div class="col-4 text-center">
+                    <h3 id="friendCount">0</h3>
+                    <p class="text-secondary">Teman</p>
+                </div>
+                <div class="col-4 text-center">
+                    <h3 id="postCount">0</h3>
+                    <p class="text-secondary">Postingan</p>
+                </div>
+            </div>
+
+            <h3 class="section-title">Watchlist Saya</h3>
+            <div class="row g-3" id="myWatchlist"></div>
+
+            <h3 class="section-title mt-4">Anime Favorit</h3>
+            <div class="row g-3" id="myFavorites"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="showPage('home', event)">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('browse', event)">
+            <i class="fas fa-th"></i>
+            <span>Browse</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('social', event)">
+            <i class="fas fa-users"></i>
+            <span>Social</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('groups', event)">
+            <i class="fas fa-video"></i>
+            <span>Groups</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('profile', event)">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Sample Data
+        const animeDatabase = [
+            { id: 1, title: 'Demon Slayer', genre: ['Action', 'Fantasy'], rating: 9.2, year: 2023, poster: '🗡️', episodes: 26, studio: 'ufotable' },
+            { id: 2, title: 'Attack on Titan', genre: ['Action', 'Drama'], rating: 9.0, year: 2023, poster: '⚔️', episodes: 87, studio: 'MAPPA' },
+            { id: 3, title: 'My Hero Academia', genre: ['Action', 'School'], rating: 8.5, year: 2023, poster: '💪', episodes: 113, studio: 'Bones' },
+            { id: 4, title: 'Jujutsu Kaisen', genre: ['Action', 'Supernatural'], rating: 8.8, year: 2023, poster: '👊', episodes: 47, studio: 'MAPPA' },
+            { id: 5, title: 'One Piece', genre: ['Adventure', 'Comedy'], rating: 9.1, year: 2023, poster: '🏴‍☠️', episodes: 1000, studio: 'Toei' },
+            { id: 6, title: 'Spy x Family', genre: ['Comedy', 'Action'], rating: 8.7, year: 2023, poster: '🕵️', episodes: 25, studio: 'WIT Studio' },
+            { id: 7, title: 'Chainsaw Man', genre: ['Action', 'Horror'], rating: 8.6, year: 2023, poster: '🪚', episodes: 12, studio: 'MAPPA' },
+            { id: 8, title: 'Naruto', genre: ['Action', 'Adventure'], rating: 8.9, year: 2022, poster: '🍥', episodes: 220, studio: 'Pierrot' },
+            { id: 9, title: 'Your Name', genre: ['Romance', 'Drama'], rating: 9.3, year: 2023, poster: '💫', episodes: 1, studio: 'CoMix' },
+            { id: 10, title: 'Death Note', genre: ['Mystery', 'Thriller'], rating: 9.2, year: 2022, poster: '📓', episodes: 37, studio: 'Madhouse' },
+            { id: 11, title: 'Haikyuu!!', genre: ['Sports', 'School'], rating: 8.8, year: 2023, poster: '🏐', episodes: 85, studio: 'Production I.G' },
+            { id: 12, title: 'Tokyo Revengers', genre: ['Action', 'Drama'], rating: 8.4, year: 2023, poster: '⏰', episodes: 48, studio: 'LIDENFILMS' }
+        ];
+
+        const genres = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Romance', 'School', 'Sports', 'Supernatural', 'Thriller'];
+        
+        const genreIcons = {
+            'Action': '⚔️',
+            'Adventure': '🗺️',
+            'Comedy': '😄',
+            'Drama': '🎭',
+            'Fantasy': '🔮',
+            'Horror': '👻',
+            'Mystery': '🔍',
+            'Romance': '💖',
+            'School': '🎓',
+            'Sports': '⚽',
+            'Supernatural': '✨',
+            'Thriller': '😱'
+        };
+
+        // Initialize App
+        let currentUser = JSON.parse(localStorage.getItem('animeHolicUser')) || {
+            name: 'Anime Lover',
+            bio: 'Pecinta anime sejati ✨',
+            watchlist: [],
+            favorites: [],
+            history: [],
+            friends: 0
+        };
+
+        let posts = JSON.parse(localStorage.getItem('animeHolicPosts')) || [];
+        let watchParties = JSON.parse(localStorage.getItem('animeHolicParties')) || [];
+        let selectedGenres = [];
+
+        // Theme Management
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            document.getElementById('themeIcon').className = newTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('animeHolicTheme', newTheme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('animeHolicTheme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        if (savedTheme === 'light') {
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        }
+
+        // Page Navigation
+        function showPage(page, event) {
+            if (event) {
+                event.preventDefault();
+            }
+            
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(page + 'Page').classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            if (page === 'browse') {
+                renderAnimeGrid();
+            } else if (page === 'social') {
+                renderAllPosts();
+            } else if (page === 'groups') {
+                renderWatchParties();
+            } else if (page === 'profile') {
+                renderProfile();
+            } else if (page === 'home') {
+                renderHomePage();
+            }
+        }
+
+        // Render Home Page
+        function renderHomePage() {
+            renderContinueWatching();
+            renderSocialFeed();
+            renderTrending();
+        }
+
+        function renderContinueWatching() {
+            const container = document.getElementById('continueWatching');
+            const history = currentUser.history.slice(0, 4);
+            
+            if (history.length === 0) {
+                container.innerHTML = '<p class="text-secondary">Belum ada riwayat tontonan</p>';
+                return;
+            }
+            
+            container.innerHTML = history.map(item => {
+                const anime = animeDatabase.find(a => a.id === item.animeId);
+                return `
+                    <div class="col-6 col-md-3">
+                        <div class="anime-card" onclick="playAnime(${anime.id})">
+                            <div class="anime-poster skeleton" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                                ${anime.poster}
+                            </div>
+                            <div class="anime-info">
+                                <div class="anime-title">${anime.title}</div>
+                                <div class="anime-meta">
+                                    <span>Episode ${item.episode}</span>
+                                    <span>${item.progress}%</span>
+                                </div>
+                                <div class="progress mt-2" style="height: 3px;">
+                                    <div class="progress-bar" style="width: ${item.progress}%; background: var(--accent-purple);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSocialFeed() {
+            const container = document.getElementById('socialFeed');
+            const recentPosts = posts.slice(0, 3);
+            
+            if (recentPosts.length === 0) {
+                container.innerHTML = `
+                    <div class="feed-post text-center">
+                        <p class="text-secondary">Belum ada postingan dari teman</p>
+                        <button class="btn-primary-custom mt-2" onclick="showPage('social', {preventDefault: () => {}, currentTarget: document.querySelectorAll('.nav-item')[2]})">
+                            Buat Postingan Pertama
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = recentPosts.map(post => createPostHTML(post)).join('');
+        }
+
+        function renderTrending() {
+            const container = document.getElementById('trendingAnime');
+            const trending = animeDatabase.sort((a, b) => b.rating - a.rating).slice(0, 6);
+            
+            container.innerHTML = trending.map(anime => `
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="anime-card" onclick="showAnimeDetail(${anime.id})">
+                        <div class="anime-poster skeleton" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            ${anime.poster}
+                        </div>
+                        <div class="anime-info">
+                            <div class="anime-title">${anime.title}</div>
+                            <div class="anime-meta">
+                                <span>⭐ ${anime.rating}</span>
+                                <span>${anime.year}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Browse Page
+        function renderAnimeGrid() {
+            const container = document.getElementById('animeGrid');
+            const genreContainer = document.getElementById('genreFilters');
+            
+            // Render genre filters
+            genreContainer.innerHTML = genres.map(genre => `
+                <span class="filter-chip ${selectedGenres.includes(genre) ? 'active' : ''}" onclick="toggleGenre('${genre}')">
+                    ${genreIcons[genre]} ${genre}
+                </span>
+            `).join('');
+            
+            // Filter and render anime
+            let filteredAnime = animeDatabase;
+            
+            if (selectedGenres.length > 0) {
+                filteredAnime = animeDatabase.filter(anime => 
+                    anime.genre.some(g => selectedGenres.includes(g))
+                );
+            }
+            
+            const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            if (searchTerm) {
+                filteredAnime = filteredAnime.filter(anime => 
+                    anime.title.toLowerCase().includes(searchTerm) ||
+                    anime.studio.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            container.innerHTML = filteredAnime.map(anime => `
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="anime-card" onclick="showAnimeDetail(${anime.id})">
+                        <div class="anime-poster" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            ${anime.poster}
+                        </div>
+                        <div class="anime-info">
+                            <div class="anime-title">${anime.title}</div>
+                            <div class="anime-meta">
+                                <span>⭐ ${anime.rating}</span>
+                                <span>${anime.episodes} Ep</span>
+                            </div>
+                            <div class="mt-2">
+                                ${anime.genre.slice(0, 2).map(g => `<span class="badge-custom">${g}</span>`).join(' ')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleGenre(genre) {
+            if (selectedGenres.includes(genre)) {
+                selectedGenres = selectedGenres.filter(g => g !== genre);
+            } else {
+                selectedGenres.push(genre);
+            }
+            renderAnimeGrid();
+        }
+
+        function filterAnime() {
+            renderAnimeGrid();
+        }
+
+        function sortAnime() {
+            const sortBy = document.getElementById('sortSelect').value;
+            
+            if (sortBy === 'popular') {
+                animeDatabase.sort((a, b) => b.rating - a.rating);
+            } else if (sortBy === 'rating') {
+                animeDatabase.sort((a, b) => b.rating - a.rating);
+            } else if (sortBy === 'newest') {
+                animeDatabase.sort((a, b) => b.year - a.year);
+            } else if (sortBy === 'title') {
+                animeDatabase.sort((a, b) => a.title.localeCompare(b.title));
+            }
+            
+            renderAnimeGrid();
+        }
+
+        // Social Features
+        function createPost() {
+            const content = prompt('Apa yang ingin kamu bagikan?');
+            if (!content) return;
+            
+            const post = {
+                id: Date.now(),
+                author: currentUser.name,
+                content: content,
+                timestamp: new Date().toISOString(),
+                likes: 0,
+                comments: []
+            };
+            
+            posts.unshift(post);
+            localStorage.setItem('animeHolicPosts', JSON.stringify(posts));
+            renderAllPosts();
+            
+            alert('Postingan berhasil dibuat! 🎉');
+        }
+
+        function createPostHTML(post) {
+            const date = new Date(post.timestamp);
+            const timeAgo = getTimeAgo(date);
+            
+            return `
+                <div class="feed-post">
+                    <div class="post-header">
+                        <div class="user-avatar">${post.author[0]}</div>
+                        <div>
+                            <div style="font-weight: 600;">${post.author}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">${timeAgo}</div>
+                        </div>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="likePost(${post.id})">
+                            <i class="fas fa-heart"></i>
+                            <span>${post.likes}</span>
+                        </button>
+                        <button class="action-btn" onclick="commentPost(${post.id})">
+                            <i class="fas fa-comment"></i>
+                            <span>${post.comments.length}</span>
+                        </button>
+                        <button class="action-btn" onclick="sharePost(${post.id})">
+                            <i class="fas fa-share"></i>
+                            <span>Bagikan</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAllPosts() {
+            const container = document.getElementById('allPosts');
+            
+            if (posts.length === 0) {
+                container.innerHTML = `
+                    <div class="feed-post text-center">
+                        <p class="text-secondary">Belum ada postingan</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = posts.map(post => createPostHTML(post)).join('');
+        }
+
+        function likePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.likes++;
+                localStorage.setItem('animeHolicPosts', JSON.stringify(posts));
+                renderAllPosts();
+                renderSocialFeed();
+            }
+        }
+
+        function commentPost(postId) {
+            const comment = prompt('Tulis komentar:');
+            if (!comment) return;
+            
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.comments.push({
+                    author: currentUser.name,
+                    content: comment,
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('animeHolicPosts', JSON.stringify(posts));
+                renderAllPosts();
+                renderSocialFeed();
+            }
+        }
+
+        function sharePost(postId) {
+            alert('Fitur share akan segera hadir! 🚀');
+        }
+
+        // Watch Party Features
+        function createWatchParty() {
+            const animeName = prompt('Anime apa yang ingin ditonton bersama?');
+            if (!animeName) return;
+            
+            const party = {
+                id: Date.now(),
+                anime: animeName,
+                host: currentUser.name,
+                members: [currentUser.name],
+                createdAt: new Date().toISOString(),
+                status: 'active'
+            };
+            
+            watchParties.unshift(party);
+            localStorage.setItem('animeHolicParties', JSON.stringify(watchParties));
+            renderWatchParties();
+            
+            alert('Grup nonton berhasil dibuat! Ajak temanmu! 🎉');
+        }
+
+        function renderWatchParties() {
+            const container = document.getElementById('watchParties');
+            
+            if (watchParties.length === 0) {
+                container.innerHTML = `
+                    <div class="feed-post text-center">
+                        <p class="text-secondary">Belum ada grup nonton aktif</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = watchParties.map(party => `
+                <div class="feed-post">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5>${party.anime}</h5>
+                            <p class="text-secondary mb-0">Host: ${party.host}</p>
+                        </div>
+                        <span class="badge bg-success">Aktif</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-users me-2"></i>
+                        <span>${party.members.length} anggota</span>
+                    </div>
+                    <button class="btn-primary-custom w-100" onclick="joinWatchParty(${party.id})">
+                        <i class="fas fa-sign-in-alt"></i> Gabung Sekarang
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function joinWatchParty(partyId) {
+            const party = watchParties.find(p => p.id === partyId);
+            if (party && !party.members.includes(currentUser.name)) {
+                party.members.push(currentUser.name);
+                localStorage.setItem('animeHolicParties', JSON.stringify(watchParties));
+                renderWatchParties();
+                alert('Berhasil bergabung! Selamat menonton! 🎬');
+            } else {
+                alert('Kamu sudah bergabung di grup ini!');
+            }
+        }
+
+        // Profile Features
+        function renderProfile() {
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileBio').textContent = currentUser.bio;
+            document.getElementById('profileInitial').textContent = currentUser.name[0].toUpperCase();
+            document.getElementById('animeWatched').textContent = currentUser.history.length;
+            document.getElementById('friendCount').textContent = currentUser.friends;
+            document.getElementById('postCount').textContent = posts.filter(p => p.author === currentUser.name).length;
+            
+            renderWatchlist();
+            renderFavorites();
+        }
+
+        function renderWatchlist() {
+            const container = document.getElementById('myWatchlist');
+            
+            if (currentUser.watchlist.length === 0) {
+                container.innerHTML = '<p class="text-secondary">Watchlist kosong</p>';
+                return;
+            }
+            
+            container.innerHTML = currentUser.watchlist.map(animeId => {
+                const anime = animeDatabase.find(a => a.id === animeId);
+                return `
+                    <div class="col-6 col-md-3">
+                        <div class="anime-card" onclick="showAnimeDetail(${anime.id})">
+                            <div class="anime-poster" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                                ${anime.poster}
+                            </div>
+                            <div class="anime-info">
+                                <div class="anime-title">${anime.title}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('myFavorites');
+            
+            if (currentUser.favorites.length === 0) {
+                container.innerHTML = '<p class="text-secondary">Belum ada anime favorit</p>';
+                return;
+            }
+            
+            container.innerHTML = currentUser.favorites.map(animeId => {
+                const anime = animeDatabase.find(a => a.id === animeId);
+                return `
+                    <div class="col-6 col-md-3">
+                        <div class="anime-card" onclick="showAnimeDetail(${anime.id})">
+                            <div class="anime-poster" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                                ${anime.poster}
+                            </div>
+                            <div class="anime-info">
+                                <div class="anime-title">${anime.title}</div>
+                                <div class="anime-meta">
+                                    <span>⭐ ${anime.rating}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function editProfile() {
+            const name = prompt('Nama:', currentUser.name);
+            if (name) currentUser.name = name;
+            
+            const bio = prompt('Bio:', currentUser.bio);
+            if (bio) currentUser.bio = bio;
+            
+            localStorage.setItem('animeHolicUser', JSON.stringify(currentUser));
+            renderProfile();
+        }
+
+        // Anime Detail & Player
+        function showAnimeDetail(animeId) {
+            const anime = animeDatabase.find(a => a.id === animeId);
+            if (!anime) return;
+            
+            const inWatchlist = currentUser.watchlist.includes(animeId);
+            const inFavorites = currentUser.favorites.includes(animeId);
+            
+            const modalHTML = `
+                <div class="modal fade" id="animeModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">${anime.title}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="text-center mb-3" style="font-size: 5rem;">
+                                    ${anime.poster}
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Genre:</strong> ${anime.genre.join(', ')}
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Rating:</strong> ⭐ ${anime.rating}/10
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Episodes:</strong> ${anime.episodes}
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Studio:</strong> ${anime.studio}
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Tahun:</strong> ${anime.year}
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn-primary-custom" onclick="playAnime(${anime.id})">
+                                        <i class="fas fa-play"></i> Tonton Sekarang
+                                    </button>
+                                    <button class="btn btn-outline-light" onclick="toggleWatchlist(${anime.id})">
+                                        <i class="fas fa-${inWatchlist ? 'check' : 'plus'}"></i> 
+                                        ${inWatchlist ? 'Di Watchlist' : 'Tambah ke Watchlist'}
+                                    </button>
+                                    <button class="btn btn-outline-light" onclick="toggleFavorite(${anime.id})">
+                                        <i class="fas fa-heart${inFavorites ? '' : '-o'}"></i> 
+                                        ${inFavorites ? 'Favorit' : 'Tambah ke Favorit'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const existingModal = document.getElementById('animeModal');
+            if (existingModal) existingModal.remove();
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            const modal = new bootstrap.Modal(document.getElementById('animeModal'));
+            modal.show();
+        }
+
+        function playAnime(animeId) {
+            const anime = animeDatabase.find(a => a.id === animeId);
+            if (!anime) return;
+            
+            // Add to history
+            const historyIndex = currentUser.history.findIndex(h => h.animeId === animeId);
+            if (historyIndex >= 0) {
+                currentUser.history[historyIndex].episode++;
+                currentUser.history[historyIndex].progress = Math.floor(Math.random() * 100);
+            } else {
+                currentUser.history.unshift({
+                    animeId: animeId,
+                    episode: 1,
+                    progress: Math.floor(Math.random() * 100)
+                });
+            }
+            
+            localStorage.setItem('animeHolicUser', JSON.stringify(currentUser));
+            
+            alert(`Memutar ${anime.title}! 🎬\n\nFitur video player lengkap dengan kontrol kualitas, subtitle, dan gesture control akan segera tersedia!`);
+            
+            // Close modal if open
+            const modal = bootstrap.Modal.getInstance(document.getElementById('animeModal'));
+            if (modal) modal.hide();
+        }
+
+        function toggleWatchlist(animeId) {
+            if (currentUser.watchlist.includes(animeId)) {
+                currentUser.watchlist = currentUser.watchlist.filter(id => id !== animeId);
+            } else {
+                currentUser.watchlist.push(animeId);
+            }
+            localStorage.setItem('animeHolicUser', JSON.stringify(currentUser));
+            showAnimeDetail(animeId);
+        }
+
+        function toggleFavorite(animeId) {
+            if (currentUser.favorites.includes(animeId)) {
+                currentUser.favorites = currentUser.favorites.filter(id => id !== animeId);
+            } else {
+                currentUser.favorites.push(animeId);
+            }
+            localStorage.setItem('animeHolicUser', JSON.stringify(currentUser));
+            showAnimeDetail(animeId);
+        }
+
+        // Utility Functions
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            
+            if (seconds < 60) return 'Baru saja';
+            if (seconds < 3600) return Math.floor(seconds / 60) + ' menit lalu';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + ' jam lalu';
+            return Math.floor(seconds / 86400) + ' hari lalu';
+        }
+
+        function showSearch() {
+            showPage('browse', { preventDefault: () => {}, currentTarget: document.querySelectorAll('.nav-item')[1] });
+            setTimeout(() => document.getElementById('searchInput').focus(), 300);
+        }
+
+        function showNotifications() {
+            alert('🔔 Notifikasi:\n\n• Episode baru Demon Slayer tersedia!\n• 3 teman baru mengikutimu\n• Grup nonton dimulai dalam 30 menit');
+        }
+
+        // Back to Top
+        window.addEventListener('scroll', () => {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    self.addEventListener('install', (e) => {
+                        e.waitUntil(
+                            caches.open('animeholic-v1').then((cache) => {
+                                return cache.addAll(['/']);
+                            })
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(
+                            caches.match(e.request).then((response) => {
+                                return response || fetch(e.request);
+                            })
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(() => console.log('PWA Ready!'))
+                    .catch(() => console.log('SW registration failed'));
+            });
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+            
+            // Add some sample data if first time
+            if (posts.length === 0) {
+                posts = [
+                    {
+                        id: 1,
+                        author: 'Otaku King',
+                        content: 'Episode terakhir Attack on Titan benar-benar epic! 😭🔥',
+                        timestamp: new Date(Date.now() - 3600000).toISOString(),
+                        likes: 42,
+                        comments: []
+                    },
+                    {
+                        id: 2,
+                        author: 'Anime Fan',
+                        content: 'Baru nonton Spy x Family, Anya lucu banget! 🥜',
+                        timestamp: new Date(Date.now() - 7200000).toISOString(),
+                        likes: 28,
+                        comments: []
+                    }
+                ];
+                localStorage.setItem('animeHolicPosts', JSON.stringify(posts));
+            }
+            
+            if (currentUser.history.length === 0) {
+                currentUser.history = [
+                    { animeId: 1, episode: 8, progress: 75 },
+                    { animeId: 4, episode: 12, progress: 45 }
+                ];
+                localStorage.setItem('animeHolicUser', JSON.stringify(currentUser));
+            }
+        });
+    </script>
+</body>
+</html>
